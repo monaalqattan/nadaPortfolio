@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nada Abd El-Zein — QA Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #4a6741;
+    --sage-light: #7a9e75;
+    --sage-pale: #e8f0e6;
+    --sand: #d4c5a9;
+    --sand-light: #f5f0e8;
+    --cream: #faf8f4;
+    --charcoal: #2a2a28;
+    --mid: #5a5a55;
+    --soft: #8a8a82;
+    --line: rgba(74,103,65,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--line);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--sage);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    gap: 4rem;
+  }
+  .hero-text { }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 5vw, 5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--sage);
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 300;
+    color: var(--mid);
+    margin-bottom: 2rem;
+    letter-spacing: 0.02em;
+  }
+  .hero-bio {
+    font-size: 0.95rem;
+    color: var(--mid);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--sage);
+    color: white;
+    padding: 0.75rem 2rem;
+    border: none; cursor: pointer;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+    border-radius: 0;
+  }
+  .btn-primary:hover { background: var(--sage-light); }
+  .btn-outline {
+    border: 1px solid var(--sage);
+    color: var(--sage);
+    padding: 0.75rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    border-radius: 0;
+  }
+  .btn-outline:hover { background: var(--sage-pale); }
+
+  /* HERO IMAGE */
+  .hero-image-wrap {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+  }
+  .hero-image-bg {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 85%;
+    height: 85%;
+    background: var(--sage-pale);
+    z-index: 0;
+    border-radius: 2px;
+  }
+  .hero-image-card {
+    position: relative;
+    z-index: 1;
+    width: 72%;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(74,103,65,0.12);
+  }
+  .hero-image-card img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 3/4;
+  }
+  .hero-badge {
+    position: absolute;
+    left: -2.5rem;
+    bottom: 2.5rem;
+    z-index: 2;
+    background: white;
+    padding: 1rem 1.25rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    min-width: 160px;
+  }
+  .hero-badge-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 0.25rem;
+  }
+  .hero-badge-value {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--sage);
+    line-height: 1;
+  }
+  .hero-badge-sub {
+    font-size: 0.72rem;
+    color: var(--mid);
+    margin-top: 0.2rem;
+  }
+
+  /* SECTION SHARED */
+  section { padding: 6rem 4rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 24px; height: 1px;
+    background: var(--sage);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+  }
+
+  /* ABOUT */
+  .about { background: var(--sand-light); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-item {
+    padding: 1.5rem;
+    background: white;
+    border-left: 3px solid var(--sage);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--sage);
+    line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+  .about-content p {
+    font-size: 1.05rem;
+    color: var(--mid);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+  .about-content p:first-child { font-size: 1.2rem; font-weight: 300; color: var(--charcoal); }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .skill-card {
+    background: white;
+    padding: 2rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .skill-card:hover { border-top-color: var(--sage); }
+  .skill-card-icon {
+    width: 40px; height: 40px;
+    background: var(--sage-pale);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+  }
+  .skill-card h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.75rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: 0.5px solid var(--line);
+    color: var(--mid);
+    background: var(--sage-pale);
+  }
+
+  /* EXPERIENCE */
+  .experience { background: var(--sand-light); }
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .exp-item {
+    padding-left: 2.5rem;
+    padding-bottom: 3rem;
+    position: relative;
+  }
+  .exp-dot {
+    position: absolute;
+    left: -5px; top: 8px;
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--sage);
+    border: 2px solid var(--cream);
+    outline: 1px solid var(--sage);
+  }
+  .exp-meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+  }
+  .exp-role {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-size: 0.9rem;
+    color: var(--mid);
+    margin-bottom: 1rem;
+    font-weight: 300;
+  }
+  .exp-bullets {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.5rem;
+  }
+  .exp-bullets li {
+    font-size: 0.92rem;
+    color: var(--mid);
+    padding-left: 1.25rem;
+    position: relative;
+    line-height: 1.7;
+  }
+  .exp-bullets li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--sage-light);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2px;
+  }
+  .project-card {
+    background: white;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--sage-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .project-card:hover::after { transform: scaleX(1); }
+  .project-year {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 1rem;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .project-org {
+    font-size: 0.82rem;
+    color: var(--soft);
+    margin-bottom: 1rem;
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.8;
+    margin-bottom: 1.25rem;
+  }
+  .project-badge {
+    display: inline-block;
+    background: var(--sage);
+    color: white;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* CONTACT */
+  .contact { background: var(--charcoal); color: white; }
+  .contact .section-eyebrow { color: var(--sage-light); }
+  .contact .section-eyebrow::before { background: var(--sage-light); }
+  .contact .section-title { color: white; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+  .contact-text {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+    padding-bottom: 1rem;
+    border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .contact-link:hover { color: var(--sage-light); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    border: 0.5px solid rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .education-card {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    padding: 2rem;
+    border-radius: 2px;
+  }
+  .edu-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 1rem;
+  }
+  .edu-degree {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .edu-school {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 1.5rem;
+  }
+  .edu-gpa {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .gpa-num {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--sage-light);
+  }
+  .gpa-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #1e1e1c;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-text > *:nth-child(2) { animation-delay: 0.2s; }
+  .hero-text > *:nth-child(3) { animation-delay: 0.3s; }
+  .hero-text > *:nth-child(4) { animation-delay: 0.4s; }
+  .hero-text > *:nth-child(5) { animation-delay: 0.5s; }
+  .hero-image-wrap { animation: fadeUp 0.9s 0.3s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-image-wrap { order: -1; }
+    .hero-image-card { width: 55%; }
+    .hero-badge { left: 0; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Nada Abd El-Zein</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">QA / Software Testing</p>
+    <h1 class="hero-name">Nada<br><em>Abd El-Zein</em></h1>
+    <p class="hero-title">Junior QA Engineer &amp; Software Tester</p>
+    <p class="hero-bio">
+      Detail-oriented engineer with a background in full-stack development and programming instruction. Passionate about quality, finding the edge cases others miss, and building software that simply works.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#projects" class="btn-outline">View projects</a>
+    </div>
+  </div>
+
+  <div class="hero-image-wrap">
+    <div class="hero-image-bg"></div>
+    <div class="hero-image-card">
+      <img src="nada.jpg" alt="Nada Abd El-Zein" onerror="this.style.background='#e8f0e6';this.style.minHeight='420px'">
+    </div>
+    <div class="hero-badge">
+      <div class="hero-badge-label">GPA</div>
+      <div class="hero-badge-value">3.43</div>
+      <div class="hero-badge-sub">Computer Science &amp; AI</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-header">
+    <p class="section-eyebrow">Who I am</p>
+    <h2 class="section-title">Turning curiosity<br>into quality</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years teaching &amp; mentoring</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">A+</div>
+        <div class="stat-label">Graduation project grade</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Technologies mastered</div>
+      </div>
+    </div>
+    <div class="about-content">
+      <p>
+        I'm a Computer Science graduate from Helwan University with a deep interest in software quality assurance. My background spans manual testing, full-stack development, and programming instruction — an unusual combination that gives me a developer's mindset inside a tester's perspective.
+      </p>
+      <p>
+        Through my internship at Digillians and years teaching at iSchool, I've sharpened two things: my eye for what can go wrong, and my ability to explain why. I believe great QA isn't just finding bugs — it's preventing them through clear thinking, good communication, and structured processes.
+      </p>
+      <p>
+        I'm fluent in Arabic and English, comfortable with both functional and non-functional testing, and always eager to learn what's next in the quality engineering space.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">Tools of the trade</h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🔍</div>
+      <h3>Testing &amp; QA</h3>
+      <p style="font-size:0.88rem; color:var(--mid); line-height:1.7;">Manual testing, structured test case design, defect lifecycle management, and requirement analysis from SDLC to STLC.</p>
+      <div class="skill-tags">
+        <span class="tag">Manual Testing</span>
+        <span class="tag">Test Case Design</span>
+        <span class="tag">Bug Reporting</span>
+        <span class="tag">SDLC / STLC</span>
+        <span class="tag">Functional Testing</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">💻</div>
+      <h3>Development</h3>
+      <p style="font-size:0.88rem; color:var(--mid); line-height:1.7;">Full-stack web experience with React and Node.js, backed by strong fundamentals in Python and JavaScript.</p>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">Python</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">React</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🛠️</div>
+      <h3>Tools</h3>
+      <p style="font-size:0.88rem; color:var(--mid); line-height:1.7;">Comfortable with the full developer toolchain for version control, API testing, and project workflows.</p>
+      <div class="skill-tags">
+        <span class="tag">Git / GitHub</span>
+        <span class="tag">Postman</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Unity</span>
+        <span class="tag">Godot</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <h3>Soft Skills</h3>
+      <p style="font-size:0.88rem; color:var(--mid); line-height:1.7;">Strong communicator with patience for complex workflows, structured problem-solving, and a fast learner mindset.</p>
+      <div class="skill-tags">
+        <span class="tag">Attention to Detail</span>
+        <span class="tag">Analytical Thinking</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Teamwork</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-header">
+    <p class="section-eyebrow">Journey</p>
+    <h2 class="section-title">Professional experience</h2>
+  </div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-meta">Feb 2025 – Jun 2025 · Egypt</p>
+      <h3 class="exp-role">Software Testing Intern</h3>
+      <p class="exp-company">Digillians</p>
+      <ul class="exp-bullets">
+        <li>Learned software testing fundamentals including SDLC and STLC concepts</li>
+        <li>Wrote and executed test cases for real web application scenarios</li>
+        <li>Reported and documented defects using structured bug reports</li>
+        <li>Practiced requirement analysis and functional testing techniques</li>
+        <li>Collaborated with team members to improve system quality and usability</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-dot"></div>
+      <p class="exp-meta">Jul 2024 – Oct 2025 · Egypt</p>
+      <h3 class="exp-role">Programming Instructor</h3>
+      <p class="exp-company">iSchool</p>
+      <ul class="exp-bullets">
+        <li>Taught Python and Scratch programming fundamentals to students aged 6–17</li>
+        <li>Guided students in building web pages, games, and logic-based projects</li>
+        <li>Reviewed student code and identified errors, strengthening my own debugging skills</li>
+        <li>Simplified complex technical concepts and promoted structured problem-solving</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <p class="section-eyebrow">Work</p>
+    <h2 class="section-title">Selected projects</h2>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <p class="project-year">Apr 2024 – Sep 2024</p>
+      <h3 class="project-title">Agriculture Investment Platform</h3>
+      <p class="project-org">Graduation Project · Helwan University</p>
+      <p class="project-desc">
+        Full-stack web platform built with React and Node.js. Tested all application workflows, identified and resolved logic and UI issues through iterative debugging cycles, and improved overall usability and system reliability.
+      </p>
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <span class="project-badge">A+ Grade</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">QA Testing</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <p class="project-year">Apr 2023 – Sep 2023</p>
+      <h3 class="project-title">E-Commerce Website</h3>
+      <p class="project-org">Helwan University</p>
+      <p class="project-desc">
+        Developed a complete e-commerce platform with product listings, cart, and checkout. Thoroughly tested user flows including login, purchasing, and form validation. Identified and resolved UI and functional defects through systematic debugging.
+      </p>
+      <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+        <span class="project-badge">A+ Grade</span>
+        <span class="tag">Full-Stack</span>
+        <span class="tag">Functional Testing</span>
+        <span class="tag">UI/UX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-header">
+    <p class="section-eyebrow">Let's connect</p>
+    <h2 class="section-title">Open to opportunities</h2>
+  </div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-text">
+        I'm actively looking to join a QA team where I can grow, contribute, and help build software that users can rely on. Whether you have a role, a project, or just want to chat — I'd love to hear from you.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:nadazein80@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          nadazein80@gmail.com
+        </a>
+        <a href="tel:+201128590775" class="contact-link">
+          <div class="contact-link-icon">☎</div>
+          01128590775 · Egypt, Giza
+        </a>
+        <a href="https://www.linkedin.com/in/nada-abd-el-zein" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          linkedin.com/in/nada-abd-el-zein
+        </a>
+        <a href="https://github.com/nada-abdelzein" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⌥</div>
+          github.com/nada-abdelzein
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="education-card">
+        <p class="edu-label">Education</p>
+        <h3 class="edu-degree">Computer Science &amp; Artificial Intelligence</h3>
+        <p class="edu-school">Bachelor's in Information Systems · Helwan University · 2020–2024</p>
+        <div class="edu-gpa">
+          <span class="gpa-num">3.43</span>
+          <span class="gpa-label">GPA<br>Strong academic foundation in CS &amp; AI</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2025 Nada Abd El-Zein · Giza, Egypt · Built with care
+</footer>
+
+</body>
+</html>
